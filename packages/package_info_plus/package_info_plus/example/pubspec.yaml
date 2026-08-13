@@ -11,11 +11,13 @@ dependencies:
   flutter:
     sdk: flutter
   http: ">=0.13.5 <2.0.0"
-  package_info_plus: ^10.2.1
+  package_info_plus:
+    path: ../
 
 dev_dependencies:
   build_runner: ^2.3.3
-  device_info_plus: ^13.2.0
+  device_info_plus:
+    path: ../../../device_info_plus/device_info_plus
   integration_test:
     sdk: flutter
   flutter_driver:
