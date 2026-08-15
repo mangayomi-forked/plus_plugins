@@ -31,8 +31,10 @@
       isiOSAppOnMac = [NSNumber numberWithBool:[info isiOSAppOnMac]];
     }
     NSNumber *isiOSAppOnVision = [NSNumber numberWithBool:NO];
-    if (@available(iOS 26.1, *)) {
-      isiOSAppOnVision = [NSNumber numberWithBool:[info isiOSAppOnVision]];
+    SEL visionSel = NSSelectorFromString(@"isiOSAppOnVision");
+    if ([info respondsToSelector:visionSel]) {
+      BOOL (*func)(id, SEL) = (BOOL (*)(id, SEL))[info methodForSelector:visionSel];
+      isiOSAppOnVision = [NSNumber numberWithBool:func(info, visionSel)];
     }
     NSError *error = nil;
     NSDictionary *fsAttributes = [[NSFileManager defaultManager] attributesOfFileSystemForPath:NSHomeDirectory() error:&error];
